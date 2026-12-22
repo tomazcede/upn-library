@@ -23,12 +23,6 @@ function calculateControlSum(fields) {
     }, 0);
 }
 
-function generateText(fields) {
-    return fields.reduce((final, str) => {
-        return final + str + "\n"
-    }, "") + calculateControlSum(fields) + "";
-}
-
 function validateOption(object, option, level = '', type = String) {
     if (object[option] === undefined || object[option] === null) {
         throw new Error(`${level} ${option} is not defined, define it using options.${level ? level + "." : ''}${option}`)
@@ -101,7 +95,9 @@ export async function generateUPNQR(options, size = 300) {
         `${options.payee.zip} ${options.payee.city}`
     ]
 
-    let text = generateText(fields)
+    let text = fields.reduce((final, str) => {
+        return final + str + "\n"
+    }, "") + calculateControlSum(fields) + "";
 
     return QRCode.toDataURL(text, {
         width: size,
