@@ -35,8 +35,10 @@ Function params:
   title_code: String,      // *required* - default COST
   title: String,           // *required* - title of the payment "Payment for x"
   due_date: Date,          // *required* - payment due date
-  reference: String,       // *required* - payment reference
   payment_date: Date,      // optional - actual payment date
+  withdrawal: Boolean,     // optional - if the payment is a withdrawal default false
+  deposit: Boolean,        // optional - if the payment is a deposit default false
+  urgent: Boolean,         // optional - if the payment is urgent default false
 
   payer: {                 // *required* - payer information
     name: String,          // *required*
@@ -44,7 +46,8 @@ Function params:
     address: String,       // *required*
     zip: String,           // *required*
     city: String,          // *required*
-    iban: String           // optional
+    iban: String,          // optional
+    reference: String      // optional - payment reference string
   },
 
   payee: {                 // *required* - payee information
@@ -52,7 +55,8 @@ Function params:
     title: String,         // *required*
     address: String,       // *required*
     zip: String,           // *required*
-    city: String           // *required*
+    city: String ,         // *required*
+    reference: String      // optional - payment reference string
   }
 }
 ```
@@ -75,7 +79,6 @@ export default {
             title_code: 'COST',
             title: 'Payment for x',
             due_date: new Date(),
-            reference: 'SI00 xxxxx',
             
             payer: {
                 name: 'x',
