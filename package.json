@@ -1,6 +1,6 @@
 {
   "name": "upn-library-v2",
-  "version": "1.0.9",
+  "version": "2.0.0",
   "type": "module",
   "main": "./dist/upn-qr.es.js",
   "keywords": [
@@ -28,7 +28,7 @@
   },
   "exports": {
     ".": {
-        "import": "./dist/upn-qr.es.js"
+      "import": "./dist/upn-qr.es.js"
     }
   }
 }
